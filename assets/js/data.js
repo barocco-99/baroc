@@ -23,7 +23,7 @@ window.SITE = {
   /* which photo goes where (numbers = assets/img/photos/pNN.jpg) */
   photos: {
     bio: "p17",
-    press: ["p01", "p11", "p02", "p20", "p03", "p25", "p05", "p13", "p06", "p22", "p07", "p24", "p10", "p18"]
+    press: ["p01", "p13", "p02", "p03", "p07", "p11", "p20", "p25", "p05", "p06", "p22", "p24", "p10", "p18"]
   },
 
   /* ---- SHORT BIO: the credentials list under the text ---- */
@@ -56,13 +56,13 @@ window.SITE = {
   /* ---- PRESS VIDEOS: same strip as the photos. media/<id>/ holds full.mp4, preview.mp4, poster.jpg (tools/encode-media.sh) ---- */
   pressVideos: [
     { id: "v06", title: "Frankhan ’26", vertical: true },
-    { id: "v04", title: "Roro Festival", vertical: true },
+    { id: "v04", title: "Roro Festival — Night", vertical: true },
     { id: "v15", title: "RX Istanbul", vertical: true },
     { id: "v13", title: "Operator Radio", vertical: false },
     { id: "v12", title: "Radio Rudina", vertical: false },
     { id: "v14", title: "Sumahan", vertical: true },
     { id: "v01", title: "Frankhan ’25", vertical: false },
-    { id: "v10", title: "Roro Festival", vertical: true },
+    { id: "v10", title: "Roro Festival — Day", vertical: true },
     { id: "v11", title: "Bonjuk Bay", vertical: true }
   ],
 
