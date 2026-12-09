@@ -28,7 +28,7 @@ window.SITE = {
 
   /* ---- SHORT BIO: the credentials list under the text ---- */
   cred: [
-    { k: { en: "Collection", de: "Sammlung" }, v: [{ en: "Modern & classic house", de: "Modern & Classic House" }, "Tech house", "Dub / dub house", "Downtempo", { en: "’60s–’70s and modern Turkish records", de: "Türkische Platten der 60er–70er und von heute" }] },
+    { k: { en: "Collection", de: "Sammlung" }, v: ["Modern & Classic House", "Tech House", "Dub / Dub House", "Downtempo", { en: "’60s–’70s and Modern Turkish Records", de: "Türkische Platten der 60er–70er und von heute" }] },
     { k: { en: "Played in", de: "Gespielt in" }, v: ["Berlin", "Amsterdam", "Barcelona", "Prague", "Rotterdam", "Vienna", "Istanbul"] },
     { k: { en: "Istanbul", de: "Istanbul" }, v: ["OXI Club", "Aeden", "Zorlu PSM", "Frankhan", "RX Istanbul", "Gizli Bahçe"] },
     { k: { en: "Radio", de: "Radio" }, v: ["Operator Radio", "Radio Rudina", "HCKR Radio", "RES Radio"] },
