@@ -609,3 +609,4 @@ a.released__row:hover .released__go span { text-decoration: underline; text-unde
 .contact__band { position: relative; overflow: hidden; border-radius: 3px; margin: clamp(10px, 3vh, 30px) 0 clamp(20px, 4vh, 40px); aspect-ratio: 16 / 7; }
 .contact__band img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 @media (max-width: 560px) { .contact__band { aspect-ratio: 4 / 3; } }
+

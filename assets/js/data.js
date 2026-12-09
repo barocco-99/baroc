@@ -23,12 +23,12 @@ window.SITE = {
   /* which photo goes where (numbers = assets/img/photos/pNN.jpg) */
   photos: {
     bio: "p17",
-    press: ["p01", "p13", "p02", "p07", "p11", "p25", "p24", "p10", "p18"]
+    press: ["p01", "p13", "p02", "p07", "p25", "p10", "p18"]
   },
 
   /* ---- SHORT BIO: the credentials list under the text ---- */
   cred: [
-    { k: { en: "Sound", de: "Sound" }, v: [{ en: "Classic house", de: "Classic House" }, { en: "Contemporary house", de: "Contemporary House" }, { en: "Warm grooves", de: "Warme Grooves" }, "Dub", { en: "Dreamy textures", de: "Verträumte Texturen" }, "Downtempo"] },
+    { k: { en: "Collection", de: "Sammlung" }, v: [{ en: "Modern & classic house", de: "Modern & Classic House" }, "Tech house", "Dub / dub house", "Downtempo", { en: "’60s–’70s and modern Turkish records", de: "Türkische Platten der 60er–70er und von heute" }] },
     { k: { en: "Played in", de: "Gespielt in" }, v: ["Berlin", "Amsterdam", "Barcelona", "Prague", "Rotterdam", "Vienna", "Istanbul"] },
     { k: { en: "Istanbul", de: "Istanbul" }, v: ["OXI Club", "Aeden", "Zorlu PSM", "Frankhan", "RX Istanbul", "Gizli Bahçe"] },
     { k: { en: "Radio", de: "Radio" }, v: ["Operator Radio", "Radio Rudina", "HCKR Radio", "RES Radio"] },
