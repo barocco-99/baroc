@@ -23,7 +23,7 @@ window.SITE = {
   /* which photo goes where (numbers = assets/img/photos/pNN.jpg) */
   photos: {
     bio: "p17",
-    press: ["p01", "p13", "p02", "p03", "p07", "p11", "p20", "p25", "p05", "p06", "p22", "p24", "p10", "p18"]
+    press: ["p01", "p13", "p02", "p07", "p11", "p25", "p24", "p10", "p18"]
   },
 
   /* ---- SHORT BIO: the credentials list under the text ---- */
