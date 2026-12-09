@@ -596,3 +596,11 @@ a.released__row:hover .released__go span { text-decoration: underline; text-unde
 
 /* the cats' fishing line and hook pass OVER the bio photo and text, not under them */
 .bio .vinyl-arrow { z-index: 4; }
+
+/* waveform: 120 bars must shrink to fit narrow screens instead of running past the card */
+.wave { min-width: 0; }
+.wave__bars i { min-width: 0; }
+@media (max-width: 1100px) {
+  .trk .wave { grid-column: 2 / -1; }
+  .wave__bars { gap: 1px; }
+}
