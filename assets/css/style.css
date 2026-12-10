@@ -614,3 +614,7 @@ a.released__row:hover .released__go span { text-decoration: underline; text-unde
 /* "Baroć Trax" heading in the logo's type: heavy grotesk, crushed tracking, gold accent on the ć */
 .trax-h__t { font-family: var(--display); font-weight: 800; letter-spacing: -.065em; font-size: 1.22em; line-height: .95; padding-right: .06em; }
 .trax-h__t .logo__c { letter-spacing: -.065em; }
+/* a long single credit (the release line) may wrap, so it never pushes the page sideways */
+.cred dd { min-width: 0; }
+.cred dd span { display: inline-block; max-width: 100%; white-space: normal; }
+html { overflow-x: clip; }
