@@ -637,3 +637,38 @@ body { font-size: 15.5px; line-height: 1.6; letter-spacing: 0; }
 .lineup .guest { color: var(--muted); font-size: .9em; }
 /* What Tempo? facts + lineup: two even columns, so names never squeeze at laptop widths */
 .facts, .lineup { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
+
+/* ==========================================================================
+   Quieter, more editorial pass (Dec 2026)
+   - no gold marker behind headings, numbers, the email or the active nav item
+   - labels in sentence case, muted, no wide tracking
+   - gold kept for the ć, play/waveform states and the one button
+   - no pulsing dot, no bobbing arrow, no nav arrows
+   ========================================================================== */
+.h, .stat__v, .contact__big, .hlw, .kof-h > span:last-child, .nv.is-active span { background: none !important; padding-left: 0; padding-right: 0; }
+.h { letter-spacing: -.012em; }
+
+.lbl, .cred dt, .facts dt, .cat__top, .interlude__lbl, .vinyl__lbl, .legal__body h3, .mixmore__btn, .side__role {
+  text-transform: none; letter-spacing: 0;
+}
+.lbl, .cred dt, .facts dt, .interlude__lbl { color: var(--muted); font-size: 13px; }
+.cred dt, .facts dt { font-size: 13px; padding-top: 0; }
+.side__role { font-size: 13px; color: var(--muted); }
+.cat__top, .vinyl__lbl { font-size: 12px; }
+.legal__body h3 { font-size: 13px; color: var(--fg); }
+
+.dot { display: none; }
+
+/* sidebar: plain list, the current section is simply brighter */
+.nv { gap: 0; color: var(--muted); transition: color .25s; }
+.nv:hover, .nv.is-active { color: var(--fg); }
+.nv--sub { margin-left: 16px; }
+.icons i, .arrow i { display: none; }
+
+/* "More mixes": a quiet text button */
+.mixmore__btn { flex-direction: row; font-size: 14px; color: var(--fg); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mixmore__btn:hover { color: var(--acc); }
+
+/* photo/video tiles: no round gold badge in the corner */
+.strip a::after { display: none; }
+.nv__tag { margin-left: 8px; }

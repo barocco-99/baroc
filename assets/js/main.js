@@ -63,7 +63,7 @@
     $$(".mix").forEach((li) => { li.hidden = !mixesOpen && +li.dataset.i >= n && !$(".mix__player", li).innerHTML; });
   }
   function renderMixes() {
-    $(".js-mix-n").textContent = S.mixes.length;
+
     // language switch: only swap the words, so a player that is running keeps playing
     const done = $$(".mix");
     if (done.length === S.mixes.length) {
@@ -143,7 +143,7 @@
   // the 2-minute preview sits inside the whole track's waveform, Beatport-style: --a / --b = its edges, --x = the playhead
   const winStyle = (tr) => (tr.pv && tr.dur ? `--a:${(tr.pv[0] / tr.dur * 100).toFixed(2)}%;--b:${((tr.pv[0] + tr.pv[1]) / tr.dur * 100).toFixed(2)}%` : "--a:0%;--b:100%");
   function renderTracks() {
-    $(".js-track-n").textContent = S.tracks.length;
+
     $("#catlist").innerHTML = S.tracks.map((tr, i) => {
       const no = side(i);
       const hs = (tr.peaks || bars(i + 3)).map((h) => `<i style="--h:${h}%"></i>`).join("");
@@ -290,8 +290,8 @@
     e.isIntersecting ? v.play().catch(() => {}) : v.pause();
   }), { threshold: 0.4 });
   function countUp(el) {
-    const end = +el.dataset.count;
-    if (reduce || isShot) { el.textContent = end; return; }
+    // numbers just stand there: no count-up
+    el.textContent = +el.dataset.count; return;
     const t0 = performance.now(), dur = 1800;
     const tick = (now) => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(end * (k === 1 ? 1 : 1 - Math.pow(2, -10 * k))); if (k < 1) requestAnimationFrame(tick); };
     el.textContent = "0"; requestAnimationFrame(tick);
@@ -329,7 +329,7 @@
     $$(".js-email").forEach((a) => { a.href = `mailto:${p.email}`; a.textContent = p.email; });
     $$(".js-email-link").forEach((a) => (a.href = `mailto:${p.email}`));
     $$(".js-link").forEach((a) => { const l = p.links.find((x) => x.label === a.dataset.link); if (l) { a.href = l.href; a.target = "_blank"; a.rel = "noopener"; } });
-    $("#links").innerHTML = p.links.map((l) => `<li><a class="arrow" href="${esc(l.href)}" target="_blank" rel="noopener"><i>→</i>${esc(l.label)}</a></li>`).join("");
+    $("#links").innerHTML = p.links.map((l) => `<li><a class="arrow" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("");
   }
   function fitEmail() {
     const a = $("[data-fit-email]"); if (!a) return;
@@ -631,7 +631,7 @@
       s.textContent = t("contact.copied"); setTimeout(() => (s.textContent = t("contact.copy")), 1600);
     });
     const clock = $(".js-clock");
-    const fmt = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const fmt = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
     const tick = () => (clock.textContent = fmt.format(new Date()));
     tick(); setInterval(tick, 1000);
     let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fitEmail, 120); });
