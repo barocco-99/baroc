@@ -42,7 +42,12 @@
 
   /* ---------- short bio ---------- */
   function renderBio() {
-    $$(".js-photo").forEach((img) => { const id = S.photos[img.dataset.photo]; if (id) img.src = photo(id); });
+    $$(".js-photo").forEach((img) => {
+      const id = S.photos[img.dataset.photo]; if (!id) return;
+      // the bio photo has light WebP sizes next to the full JPEG
+      if (img.dataset.photo === "bio") { img.srcset = `assets/img/photos/${id}-600.webp 600w, assets/img/photos/${id}-900.webp 900w`; img.sizes = "(max-width: 900px) 92vw, 34vw"; }
+      img.src = photo(id);
+    });
     $("#cred").innerHTML = S.cred.map((c) => `<div><dt>${esc(L(c.k))}</dt><dd>${c.v.map((x, n, all) => `<span>${esc(L(x))}${n < all.length - 1 ? "<i>·</i>" : ""}</span>`).join(" ")}</dd></div>`).join("");
   }
   /* ---------- mixes: covers + a click-to-load player (nothing from SoundCloud/YouTube loads before the click) ---------- */
@@ -54,10 +59,22 @@
     btn.setAttribute("aria-expanded", mixesOpen);
     btn.classList.toggle("is-open", mixesOpen);
     $(".js-mix-more-t").textContent = t(mixesOpen ? "mixes.less" : "mixes.more");
-    $$(".mix").forEach((li) => { li.hidden = !mixesOpen && +li.dataset.i >= n; });
+    // a mix that is playing stays visible even when the list folds
+    $$(".mix").forEach((li) => { li.hidden = !mixesOpen && +li.dataset.i >= n && !$(".mix__player", li).innerHTML; });
   }
   function renderMixes() {
     $(".js-mix-n").textContent = S.mixes.length;
+    // language switch: only swap the words, so a player that is running keeps playing
+    const done = $$(".mix");
+    if (done.length === S.mixes.length) {
+      done.forEach((li) => {
+        const m = S.mixes[+li.dataset.i], ready = !!(m.sc || m.yt);
+        $(".mix__meta span", li).textContent = L(m.meta);
+        $(".js-mix-play span:last-child", li).textContent = t(ready ? "mixes.play" : "mixes.soon");
+      });
+      setMixMore();
+      return;
+    }
     $("#mixlist").innerHTML = S.mixes.map((m, i) => {
       const ready = !!(m.sc || m.yt);
       return `
@@ -87,9 +104,20 @@
       } else $("#mixes").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     });
   }
+  // only one thing plays at a time: unload every mix player except `keep`
+  function stopMixes(keep) {
+    $$(".mix").forEach((li) => {
+      if (li === keep) return;
+      const box = $(".mix__player", li);
+      if (!box.innerHTML) return;
+      box.innerHTML = ""; box.hidden = true; box.classList.remove("mix__player--yt");
+      $(".js-mix-play", li).hidden = false;
+    });
+    setMixMore();
+  }
   function loadMix(li) {
     const m = S.mixes[+li.dataset.i], box = $(".mix__player", li);
-    stopTrack();
+    stopTrack(); stopMixes(li);
     if (m.sc) box.innerHTML = `<iframe height="166" scrolling="no" allow="autoplay" title="${esc(m.title)}" src="https://w.soundcloud.com/player/?url=${encodeURIComponent("https://api.soundcloud.com/tracks/" + m.sc)}&color=%23b8975a&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false&show_artwork=false"></iframe>`;
     else if (m.yt) { box.classList.add("mix__player--yt"); box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(m.yt)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(m.title)}"></iframe>`; }
     box.hidden = false;
@@ -154,6 +182,7 @@
       setTimeout(() => $(".trk__pending", li)?.remove(), 1800);
       return;
     }
+    stopMixes();
     if (cur === i) { audio.paused ? audio.play() : audio.pause(); return; }
     if (cur >= 0) { const old = $(`.trk[data-i="${cur}"]`); old?.querySelector(".wave").style.removeProperty("--x"); const tm = old?.querySelector(".js-time"); if (tm) tm.textContent = S.tracks[cur].len; }
     cur = i; audio.src = tr.src; audio.play().catch(() => {});
@@ -204,7 +233,7 @@
   function renderNow() {
     const n = S.now, date = new Date(n.date);
     $(".now__ep").textContent = n.episode;
-    $(".js-now-date").textContent = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { timeZone: "Europe/Berlin", weekday: "short", day: "numeric", month: "long", year: "numeric" }).format(date) + (n.time ? `, ${n.time}` : "");
+    $(".js-now-date").textContent = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { timeZone: "Europe/Berlin", day: "numeric", month: "short", year: "numeric" }).format(date) + (n.time ? ` · ${n.time}` : "");
     $(".js-now-link").href = n.link;
     $(".js-now-venue").innerHTML = T(n.venue);
     const ig = ([name, h]) => `<a class="ig" href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener">${esc(name)}</a>`;
@@ -216,6 +245,10 @@
     const diff = Math.round((b - a) / 864e5);
     const st = $(".js-now-status");
     st.classList.toggle("is-past", diff < 0);
+    // a past episode: no pulsing "now" dot, the label just says it is a series in Berlin
+    const lbl = $("#now .lbl");
+    $(".dot", lbl).hidden = diff < 0;
+    const ls = $("span", lbl); ls.dataset.i18n = diff < 0 ? "now.lblPast" : "now.lbl"; ls.textContent = t(ls.dataset.i18n);
     st.textContent = diff < 0 ? t("now.past") : diff === 0 ? t("now.today") : diff === 1 ? t("now.tomorrow") : t("now.in").replace("{n}", diff);
     // once the night has passed, the RSVP link goes
     $(".js-now-link").parentElement.hidden = diff < 0;
@@ -261,7 +294,7 @@
     let last = null;
     const open = (b) => {
       const v = S.pressVideos[+b.dataset.i];
-      last = b; stopTrack();
+      last = b; stopTrack(); stopMixes();
       box.classList.toggle("is-vertical", !!v.vertical);
       vid.src = `media/${v.id}/full.mp4`; vid.poster = `media/${v.id}/poster.jpg`;
       box.hidden = false; document.documentElement.classList.add("no-scroll");
@@ -357,9 +390,15 @@
     const setMenu = (open) => {
       side.classList.toggle("is-open", open);
       btn.setAttribute("aria-expanded", open);
-      $("span", btn).textContent = open ? t("nav.close") : t("nav.menu");
+      // the key follows the state, so a language switch inside the open menu keeps "Close"
+      const sp = $("span", btn); sp.dataset.i18n = open ? "nav.close" : "nav.menu"; sp.textContent = t(sp.dataset.i18n);
       document.documentElement.classList.toggle("no-scroll", open);
+      syncInert();
     };
+    // phone: while the menu is closed its links can't be tabbed to
+    const mq = matchMedia("(max-width: 900px)"), body = $("#side-body");
+    const syncInert = () => { if (body) body.inert = mq.matches && !side.classList.contains("is-open"); };
+    mq.addEventListener("change", syncInert); syncInert();
     btn.addEventListener("click", () => setMenu(!side.classList.contains("is-open")));
     side.addEventListener("click", (e) => { if (e.target.closest(".side__body a[href^='#']")) setMenu(false); });
     addEventListener("keydown", (e) => { if (e.key === "Escape" && side.classList.contains("is-open")) setMenu(false); });
@@ -451,6 +490,7 @@
     place();
     if (document.fonts) document.fonts.ready.then(() => { measure(); if (hits(x, y)) { [x, y] = freeSpot(); place(); } });
     setTimeout(measure, 2500);                               // after the typing reveal
+    setInterval(() => { if (visible) measure(); }, 700);     // the photo is sticky and reveals settle late: keep the map fresh
 
     const step = (now) => {
       const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;

@@ -635,3 +635,5 @@ body { font-size: 15.5px; line-height: 1.6; letter-spacing: 0; }
 .lineup a.ig { color: var(--fg); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease), color .3s; }
 .lineup a.ig:hover { color: var(--acc); background-size: 100% 1px; }
 .lineup .guest { color: var(--muted); font-size: .9em; }
+/* What Tempo? facts + lineup: two even columns, so names never squeeze at laptop widths */
+.facts, .lineup { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
