@@ -207,8 +207,11 @@
     $(".js-now-date").textContent = new Intl.DateTimeFormat(lang === "de" ? "de-DE" : "en-GB", { timeZone: "Europe/Berlin", weekday: "short", day: "numeric", month: "long", year: "numeric" }).format(date) + (n.time ? `, ${n.time}` : "");
     $(".js-now-link").href = n.link;
     $(".js-now-venue").innerHTML = T(n.venue);
-    $(".js-now-ex").innerHTML = n.exhibition.map((a) => `<li>${esc(a)}</li>`).join("");
-    $(".js-now-dj").innerHTML = n.djs.map((a) => `<li>${esc(a)}</li>`).join("");
+    const ig = ([name, h]) => `<a class="ig" href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener">${esc(name)}</a>`;
+    $(".js-now-ex").innerHTML = n.exhibition.map((a) => `<li>${ig(a)}</li>`).join("");
+    $(".js-now-dj").innerHTML = n.djs.map((d) => d.guest
+      ? `<li>${d.a.map(ig).join(" b2b ")} <span class="guest">(${esc(t("now.guest"))})</span></li>`
+      : `<li>${d.map(ig).join(" b2b ")}</li>`).join("");
     const [a, b] = [berlinDay(new Date()), berlinDay(date)].map((s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); });
     const diff = Math.round((b - a) / 864e5);
     const st = $(".js-now-status");
@@ -216,6 +219,9 @@
     st.textContent = diff < 0 ? t("now.past") : diff === 0 ? t("now.today") : diff === 1 ? t("now.tomorrow") : t("now.in").replace("{n}", diff);
     // once the night has passed, the RSVP link goes
     $(".js-now-link").parentElement.hidden = diff < 0;
+    // ...and the Telegram group takes its place
+    $(".js-now-tg").href = n.telegram;
+    $(".js-now-tg").parentElement.hidden = diff >= 0 || !n.telegram;
   }
 
   /* ---------- KOF ---------- */

@@ -631,3 +631,7 @@ body { font-size: 15.5px; line-height: 1.6; letter-spacing: 0; }
 @media (max-width: 900px) { .kof-h { --kh: 9vw; } }
 /* What Tempo?: the clip starts level with the heading, not the small label above it */
 @media (min-width: 901px) { .now__flyer { margin-top: calc(12px * 1.6 + 18px); } }
+/* What Tempo? artists link to their Instagram */
+.lineup a.ig { color: var(--fg); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease), color .3s; }
+.lineup a.ig:hover { color: var(--acc); background-size: 100% 1px; }
+.lineup .guest { color: var(--muted); font-size: .9em; }

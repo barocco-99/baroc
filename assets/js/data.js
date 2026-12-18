@@ -89,9 +89,19 @@ window.SITE = {
     date: "2026-12-15T18:00:00+01:00",
     time: "18:00 – 00:00",
     venue: "Secret Location",
-    exhibition: ["Angel Schneider-Reuter", "Elly Pugh", "Elizaveta Bogachova", "Deniz Cınbıl", "Petra Huberova", "Selin Tahtakılıç"],
-    djs: ["NicoFiftyfour", "Ima b2b Ossios"],
-    link: "https://luma.com/qx7m9acf"
+    /* each artist links to their Instagram */
+    exhibition: [
+      ["Angel Schneider-Reuter", "angel.schneiderreuter"], ["Elly Pugh", "elly.pgh"], ["Elizaveta Bogachova", "lisa.bogachova"],
+      ["Deniz Cınbıl", "denizzzc"], ["Petra Huberova", "huberovapetra"], ["Selin Tahtakılıç", "selin.tahtakilic"]
+    ],
+    /* one entry per slot; a b2b slot holds two artists */
+    djs: [
+      [["NicoFiftyfour", "nicofiftyfour"]],
+      [["Ima", "imasudeniz"], ["Ossios", "ossiossios"]],
+      { guest: true, a: [["Baroć", "baroc___"]] }
+    ],
+    link: "https://luma.com/qx7m9acf",
+    telegram: "https://t.me/+2nn-t_sIdj43NDU0"
   },
 
   /* ---- KOF PROJECT: the DJ / scene side ---- */
@@ -264,7 +274,7 @@ window.SITE = {
       "int.lbl": "Projects", "int.h": "If you’re curious about what I did, or what I’m doing now…", "int.go": "Keep scrolling", "int.skip": "Skip to photos & videos",
       "now.lbl": "Now — Berlin", "now.roleL": "Role", "now.role": "Creator & Producer", "now.curator": "Curator",
       "now.text": "A series I created and produce in Berlin: a mini exhibition and a listening session in one evening. The first episode took place on 15 December, with nine artists and 70⁠–⁠80 guests.",
-      "now.exhibition": "Exhibition", "now.djs": "DJs", "now.date": "Date", "now.rsvp": "RSVP on Luma", "now.venue": "Venue",
+      "now.exhibition": "Exhibition", "now.djs": "DJs", "now.date": "Date", "now.rsvp": "RSVP on Luma", "now.venue": "Venue", "now.guest": "surprise guest", "now.tg": "Join the Telegram group",
       "now.in": "In {n} days", "now.tomorrow": "Tomorrow", "now.today": "Tonight", "now.past": "Past episode",
       "kof.sub": "Founder / Creative Director · Istanbul",
       "kof.intro": "An independent electronic music platform I built with my team in Istanbul. For four years we archived the city’s electronic music, backed its artists and held a safe space for the scene. Every set went online, free to hear.",
@@ -289,7 +299,7 @@ window.SITE = {
       "int.lbl": "Projekte", "int.h": "Falls du neugierig bist, was ich gemacht habe oder gerade mache…", "int.go": "Weiterscrollen", "int.skip": "Weiter zu Fotos & Videos",
       "now.lbl": "Jetzt — Berlin", "now.roleL": "Rolle", "now.role": "Creator & Producer", "now.curator": "Kuration",
       "now.text": "Eine Reihe, die ich in Berlin ins Leben gerufen habe und produziere: eine Mini-Ausstellung und eine Listening Session an einem Abend. Die erste Folge fand am 15. Dezember statt, mit neun Artists und 70⁠–⁠80 Gästen.",
-      "now.exhibition": "Ausstellung", "now.djs": "DJs", "now.date": "Datum", "now.rsvp": "Anmelden auf Luma", "now.venue": "Ort",
+      "now.exhibition": "Ausstellung", "now.djs": "DJs", "now.date": "Datum", "now.rsvp": "Anmelden auf Luma", "now.venue": "Ort", "now.guest": "Überraschungsgast", "now.tg": "Zur Telegram-Gruppe",
       "now.in": "In {n} Tagen", "now.tomorrow": "Morgen", "now.today": "Heute Abend", "now.past": "Vergangene Folge",
       "kof.sub": "Gründer / Creative Director · Istanbul",
       "kof.intro": "Eine unabhängige Plattform für elektronische Musik, die ich mit meinem Team in Istanbul aufgebaut habe. Vier Jahre lang haben wir die elektronische Musik der Stadt archiviert, ihre Artists unterstützt und der Szene einen sicheren Raum gegeben. Jedes Set ging online, frei für alle.",
