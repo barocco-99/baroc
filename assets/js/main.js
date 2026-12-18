@@ -272,12 +272,19 @@
     // each tile loops a small muted preview while it is on screen; tap = the full clip with sound
     $("#vstrip").innerHTML = S.pressVideos.map((v, i) => `
       <li><button type="button" class="strip__v" data-i="${i}" aria-label="Play ${esc(v.title)}">
-        <video src="media/${v.id}/preview.mp4" poster="media/${v.id}/poster.jpg" muted loop playsinline preload="none"></video>
+        <video src="media/${v.id}/preview.mp4" data-poster="media/${v.id}/poster.jpg" muted loop playsinline preload="none"></video>
         <span class="strip__play" aria-hidden="true">▶</span>
         <span class="strip__cap">${T(v.title)}</span>
       </button></li>`).join("");
-    $$(".strip__v").forEach((b) => tio.observe(b));
+    $$(".strip__v").forEach((b) => { tio.observe(b); pio.observe(b); });
   }
+  // posters load a little before the strip comes on screen, not with the page
+  const pio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    // the strip is near: give every tile its poster at once (tiles hidden sideways included)
+    $$(".strip__v video[data-poster]").forEach((v) => { v.poster = v.dataset.poster; delete v.dataset.poster; });
+    pio.disconnect();
+  }), { rootMargin: "800px 0px" });
   const tio = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target.querySelector("video"); if (!v || reduce) return;
     e.isIntersecting ? v.play().catch(() => {}) : v.pause();
@@ -330,6 +337,15 @@
     const w = a.parentElement.clientWidth / a.scrollWidth;
     a.style.fontSize = Math.min(64, Math.floor(100 * w * 0.98)) + "px";
     a.style.display = "";
+  }
+
+  /* ---------- What Tempo? clip: loads and plays only while on screen; a tap pauses it ---------- */
+  function initWtClip() {
+    const v = $(".js-wt-clip"); if (!v) return;
+    let held = false;
+    v.addEventListener("click", () => { held = !v.paused; held ? v.pause() : v.play().catch(() => {}); });
+    if (reduce) return;   // reduced motion: poster only, a tap still plays it
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !held) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: 0.25 }).observe(v);
   }
 
   function renderAll() {
@@ -419,11 +435,11 @@
       <h3>Verantwortlich für den Inhalt</h3><p>Baran Davutoğlu, Anschrift wie oben.</p>` },
     privacy: { h: "Datenschutz", body: `
       <h3>Verantwortlicher</h3><p>Baran Davutoğlu (Baroć), Boddinstraße 20, 12053 Berlin, Deutschland. E-Mail: <span class="js-email-txt"></span></p>
-      <h3>Allgemein</h3><p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Die gewählte Sprache wird nur lokal in deinem Browser gespeichert (localStorage) und nicht übertragen.</p>
+      <h3>Allgemein</h3><p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Die gewählte Sprache und die Lautstärke des Players werden nur lokal in deinem Browser gespeichert (localStorage) und nicht übertragen.</p>
       <h3>Hosting</h3><p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (San Francisco, USA). Beim Aufruf der Website verarbeitet GitHub technisch notwendige Server-Logs (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser), um die Website sicher auszuliefern. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Dabei können Daten in die USA übermittelt werden; Grundlage dafür sind das EU-US Data Privacy Framework bzw. die EU-Standardvertragsklauseln (Art. 45, 46 DSGVO).</p>
-      <h3>Schriften, Fotos, Audio und Videos</h3><p>Schriften, Fotos, die Tracks und die KOF-Videos werden direkt von diesem Server geladen; es besteht keine Verbindung zu Google Fonts oder anderen Anbietern.</p>
+      <h3>Schriften, Fotos, Audio und Videos</h3><p>Schriften, Fotos, die Tracks und alle Videos werden direkt von diesem Server geladen; es besteht keine Verbindung zu Google Fonts oder anderen Anbietern.</p>
       <h3>SoundCloud und YouTube</h3><p>Die Mix-Player von SoundCloud (SoundCloud Global Limited & Co. KG, Berlin) und YouTube (Google Ireland Limited, im erweiterten Datenschutzmodus) werden erst geladen, wenn du auf „Play“ drückst. Erst dann werden Daten wie deine IP-Adresse an den jeweiligen Anbieter übertragen; dabei können auch Daten in die USA gelangen. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO).</p>
-      <h3>Externe Links</h3><p>Links zu Resident Advisor, SoundCloud, Instagram, YouTube und Luma öffnen die jeweiligen Seiten erst nach deinem Klick. Dort gelten die Datenschutzerklärungen dieser Anbieter.</p>
+      <h3>Externe Links</h3><p>Links zu Resident Advisor, SoundCloud, Instagram, YouTube, Bandcamp, Luma und Telegram öffnen die jeweiligen Seiten erst nach deinem Klick. Dort gelten die Datenschutzerklärungen dieser Anbieter.</p>
       <h3>Kontakt per E-Mail</h3><p>Deine Angaben werden nur zur Bearbeitung deiner Anfrage genutzt und danach gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten bestehen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b bzw. f DSGVO.</p>
       <h3>Deine Rechte</h3><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde, z. B. der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>` }
   };
@@ -624,6 +640,7 @@
 
   /* ---------- boot ---------- */
   applyI18n();
+  initWtClip();
   renderAll();
   initReveal();
   initSide();

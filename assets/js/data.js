@@ -40,7 +40,7 @@ window.SITE = {
   /* ---- MIXES: 2 × SoundCloud, 1 × YouTube ---- */
   mixes: [
     { title: "APRH Radio #11", where: "SoundCloud", sc: "2327789945", cover: "assets/img/mixes/m01.jpg",
-      meta: { en: "Guest mix for APRH Records", de: "Gastmix für APRH Records" } },
+      meta: { en: "Guest mix for APRH Records · vinyl only", de: "Gastmix für APRH Records · nur Vinyl" } },
     { title: "Bulbul Radio 039", where: "SoundCloud", sc: "1967367167", cover: "assets/img/mixes/m02.jpg",
       meta: { en: "Guest mix for Bulbul Berlin", de: "Gastmix für Bulbul Berlin" } },
     { title: "Gizli Bahçe Istanbul — Birthday Mix", where: "SoundCloud", sc: "1930544411", cover: "assets/img/mixes/m03.jpg",
