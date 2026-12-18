@@ -20,7 +20,7 @@
   --bar: 58px;
 
   --display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --mono: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;   /* the text face (name kept from the mono days) */
   --ease: cubic-bezier(.22, .9, .18, 1);
   --ease-io: cubic-bezier(.76, 0, .24, 1);
   color-scheme: dark;
@@ -621,3 +621,13 @@ html { overflow-x: clip; }
 /* What Tempo? clip from the night (portrait), in place of the flyer */
 .now__flyer video { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 9 / 16; object-fit: cover; margin-left: auto; }
 @media (max-width: 900px) { .now__flyer video { max-width: 360px; margin-left: 0; } }
+/* ---------- text face: Schibsted Grotesk (replaces Space Mono) ---------- */
+body { font-size: 15.5px; line-height: 1.6; letter-spacing: 0; }
+.nv { letter-spacing: .01em; font-size: 16px; }
+.h { letter-spacing: -.005em; }
+.lead { font-weight: 500; letter-spacing: -.003em; max-width: 44ch; }
+/* KOF Project heading: one step bigger */
+.kof-h { --kh: clamp(40px, 4.8vw, 78px); }
+@media (max-width: 900px) { .kof-h { --kh: 9vw; } }
+/* What Tempo?: the clip starts level with the heading, not the small label above it */
+@media (min-width: 901px) { .now__flyer { margin-top: calc(12px * 1.6 + 18px); } }
