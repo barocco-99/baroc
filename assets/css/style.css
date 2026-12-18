@@ -685,3 +685,21 @@ body { font-size: 15.5px; line-height: 1.6; letter-spacing: 0; }
 @media (min-width: 901px) {
   .kof__top { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 3vw, 48px); }
 }
+
+/* KOF top, take two: the heading sits alone across the top; below it the text + numbers on the left
+   and the photo on the right, starting at the paragraph and ending with the numbers */
+@media (min-width: 901px) {
+  .kof__top { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); grid-template-rows: auto auto 1fr; column-gap: clamp(32px, 4vw, 64px); row-gap: 0; }
+  .kof__text { display: contents; }
+  .kof__text > .head { grid-column: 1 / -1; grid-row: 1; }
+  .kof__text > .lead { grid-column: 1; grid-row: 2; }
+  .kof__text > .stats { grid-column: 1; grid-row: 3; align-self: end; }
+  .kof__img { grid-column: 2; grid-row: 2 / 4; aspect-ratio: auto; height: 100%; min-height: 360px; }
+  .kof__img img { scale: 1.1; transform-origin: 50% 40%; }
+}
+@media (min-width: 901px) {
+  .kof__img { height: auto; align-self: stretch; }
+  .kof__img img { position: absolute; inset: 0; }
+  .kof__text > .lead { margin-bottom: 44px; }
+}
+.nowrap { white-space: nowrap; }
