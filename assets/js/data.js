@@ -99,7 +99,7 @@ window.SITE = {
     djs: [
       [["NicoFiftyfour", "nicofiftyfour"]],
       [["Ima", "imasudeniz"], ["Ossios", "ossiossios"]],
-      { guest: true, a: [["Baroć", "baroc___"]] }
+      [["Baroć", "baroc___"]]
     ],
     link: "https://luma.com/qx7m9acf",
     telegram: "https://t.me/+2nn-t_sIdj43NDU0"
@@ -273,7 +273,7 @@ window.SITE = {
       "int.lbl": "Projects", "int.h": "If you’re curious about what I did, or what I’m doing now…", "int.go": "Keep scrolling", "int.skip": "Skip to photos & videos",
       "now.lbl": "Now — Berlin", "now.lblPast": "Series · Berlin", "now.roleL": "Role", "now.role": "Creator & Producer", "now.curator": "Curator",
       "now.text": "A series I created and produce in Berlin: a mini exhibition and a listening session in one evening. The first episode took place on 15 December, with nine artists and 70⁠–⁠80 guests.",
-      "now.exhibition": "Exhibition", "now.djs": "DJs", "now.date": "Date", "now.rsvp": "RSVP on Luma", "now.venue": "Venue", "now.guest": "surprise guest", "now.tg": "Join the Telegram group",
+      "now.exhibition": "Exhibition", "now.djs": "Selectors", "now.date": "Date", "now.rsvp": "RSVP on Luma", "now.venue": "Venue", "now.guest": "surprise guest", "now.tg": "Join the Telegram group",
       "now.in": "In {n} days", "now.tomorrow": "Tomorrow", "now.today": "Tonight", "now.past": "Past episode",
       "kof.sub": "Founder / Creative Director · Istanbul",
       "kof.intro": "An independent electronic music platform I built with my team in Istanbul. For four years we archived the city’s electronic music, backed its artists and held a safe space for the scene. Every set went online, free to hear.",
@@ -298,7 +298,7 @@ window.SITE = {
       "int.lbl": "Projekte", "int.h": "Falls du neugierig bist, was ich gemacht habe oder gerade mache…", "int.go": "Weiterscrollen", "int.skip": "Weiter zu Fotos & Videos",
       "now.lbl": "Jetzt — Berlin", "now.lblPast": "Reihe · Berlin", "now.roleL": "Rolle", "now.role": "Creator & Producer", "now.curator": "Kuration",
       "now.text": "Eine Reihe, die ich in Berlin ins Leben gerufen habe und produziere: eine Mini-Ausstellung und eine Listening Session an einem Abend. Die erste Ausgabe fand am 15. Dezember statt, mit neun Artists und 70⁠–⁠80 Gästen.",
-      "now.exhibition": "Ausstellung", "now.djs": "DJs", "now.date": "Datum", "now.rsvp": "Auf Luma anmelden", "now.venue": "Ort", "now.guest": "Überraschungsgast", "now.tg": "Zur Telegram-Gruppe",
+      "now.exhibition": "Ausstellung", "now.djs": "Selectors", "now.date": "Datum", "now.rsvp": "Auf Luma anmelden", "now.venue": "Ort", "now.guest": "Überraschungsgast", "now.tg": "Zur Telegram-Gruppe",
       "now.in": "In {n} Tagen", "now.tomorrow": "Morgen", "now.today": "Heute Abend", "now.past": "Vergangene Ausgabe",
       "kof.sub": "Gründer / Creative Director · Istanbul",
       "kof.intro": "Eine unabhängige Plattform für elektronische Musik, die ich mit meinem Team in Istanbul aufgebaut habe. Vier Jahre lang haben wir die elektronische Musik der Stadt archiviert, ihre Artists unterstützt und der Szene einen Safe Space geboten. Jedes Set ging online, frei für alle.",

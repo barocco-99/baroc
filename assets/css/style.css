@@ -630,7 +630,7 @@ body { font-size: 15.5px; line-height: 1.6; letter-spacing: 0; }
 .kof-h { --kh: clamp(40px, 4.8vw, 78px); }
 @media (max-width: 900px) { .kof-h { --kh: 9vw; } }
 /* What Tempo?: the clip starts level with the heading, not the small label above it */
-@media (min-width: 901px) { .now__flyer { margin-top: calc(12px * 1.6 + 18px); } }
+@media (min-width: 901px) { .now__flyer { margin-top: calc(13px * 1.65 + 18px); } }
 /* What Tempo? artists link to their Instagram */
 .lineup a.ig { color: var(--fg); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease), color .3s; }
 .lineup a.ig:hover { color: var(--acc); background-size: 100% 1px; }
@@ -672,3 +672,16 @@ body { font-size: 15.5px; line-height: 1.6; letter-spacing: 0; }
 /* photo/video tiles: no round gold badge in the corner */
 .strip a::after { display: none; }
 .nv__tag { margin-left: 8px; }
+
+/* What Tempo? wordmark: the series' own logo. Archivo, every letter a little wider and heavier than the one before */
+.wt-mark { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: clamp(36px, 4vw, 64px); line-height: .9; letter-spacing: -.01em; font-weight: 400; color: var(--fg); margin: 0; }
+.wt-mark > span { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.wt-mark > span > span { display: inline-block; font-stretch: calc(var(--w) * 1%); font-weight: var(--g); }
+.wt-mark__sp { width: .22em; }
+@media (max-width: 900px) { .wt-mark { font-size: 10.5vw; } }
+
+/* KOF: heading one step smaller; the photo moves left and grows a little */
+.kof-h { --kh: clamp(34px, 4vw, 64px); }
+@media (min-width: 901px) {
+  .kof__top { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 3vw, 48px); }
+}
