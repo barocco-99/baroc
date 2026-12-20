@@ -712,3 +712,9 @@ body { font-size: 15.5px; line-height: 1.6; letter-spacing: 0; }
   .kof__img { aspect-ratio: 4 / 5; max-width: none; }
   .kof__img img { scale: 1; object-position: 50% 30%; }
 }
+/* new KOF photo: the artist grid with the logo in the middle, so crop from the centre */
+.kof__img img { object-position: 50% 50% !important; }
+/* What Tempo? wordmark at the same height as the KOF logo: same --kh, letters sized like "Project" */
+.wt-mark { --kh: clamp(34px, 4vw, 64px); font-size: calc(var(--kh) / .7); line-height: .85; }
+@media (max-width: 900px) { .wt-mark { --kh: 9vw; } }
+.kof__img img { object-position: 50% 36% !important; }
