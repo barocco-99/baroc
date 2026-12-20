@@ -747,4 +747,3 @@ body .cap, body .legal, body .legal *, body input, body textarea { text-transfor
 /* names keep their capitals: "Project" in the KOF heading and the Trax song titles */
 body .kof-h > span:last-child, body .trk__t, body .title-case { text-transform: none !important; }
 body .trk__s { text-transform: none !important; }
-body .released__row > b { text-transform: none !important; }
