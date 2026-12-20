@@ -33,7 +33,7 @@ window.SITE = {
     { k: { en: "Istanbul", de: "Istanbul" }, v: ["Zorlu PSM", "Frankhan", "RX Istanbul", "Gizli Bahçe"] },
     { k: { en: "Also played in", de: "Außerdem in" }, v: ["Amsterdam", "Barcelona", "Prague", "Rotterdam", "Vienna"] },
     { k: { en: "Radio", de: "Radio" }, v: ["Operator Radio", "Radio Rudina", "HCKR Radio", "RES Radio"] },
-    { k: { en: "Shared lineups", de: "Lineups mit" }, v: ["Mama Snake", "Jonny Rock", "Nene H", "Luke Alessi", "Laura de Greef"] },
+    { k: { en: "Warm-up for", de: "Warm-up für" }, v: ["Mama Snake", "Jonny Rock", "Nene H", "Luke Alessi", "Laura de Greef"] },
     { k: { en: "Release", de: "Release" }, v: ["“Asian Groove” — Rave Your Soul, K.T. VA, 2023"] }
   ],
 
