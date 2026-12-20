@@ -171,7 +171,7 @@
       $(".trk__btn", li).innerHTML = on ? pauseIcon : playIcon;
     });
     const tr = S.tracks[cur];
-    $(".js-now-playing").textContent = cur >= 0 && tr ? `${t("tracks.playing")}: ${side(cur)} — ${tr.title}` : t("tracks.idle");
+    $(".js-now-playing").innerHTML = cur >= 0 && tr ? `${esc(t("tracks.playing"))}: ${esc(side(cur))} — <span class="title-case">${T(tr.title)}</span>` : esc(t("tracks.idle"));
   }
   function stopTrack() { if (!audio.paused) audio.pause(); }
   function playTrack(i) {
