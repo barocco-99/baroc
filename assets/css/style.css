@@ -718,3 +718,19 @@ body { font-size: 15.5px; line-height: 1.6; letter-spacing: 0; }
 .wt-mark { --kh: clamp(34px, 4vw, 64px); font-size: calc(var(--kh) / .7); line-height: .85; }
 @media (max-width: 900px) { .wt-mark { --kh: 9vw; } }
 .kof__img img { object-position: 50% 36% !important; }
+
+/* KOF photo, final: the whole image, never cropped, laid out exactly like the What Tempo? video
+   (two equal columns, photo 9:16 up to 420px wide on the right, top level with the heading) */
+.kof__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-rows: none !important; gap: clamp(32px, 5vw, 80px) !important; align-items: start; }
+.kof__text { display: block !important; }
+.kof__text > .head, .kof__text > .lead, .kof__text > .stats { grid-column: auto !important; grid-row: auto !important; }
+.kof__text > .lead { margin-bottom: clamp(50px, 8vh, 90px) !important; }
+.kof__img { grid-column: auto !important; grid-row: auto !important; aspect-ratio: auto !important; height: auto !important; min-height: 0 !important;
+  width: 100%; max-width: 420px; margin: 0 0 0 auto; overflow: visible; border-radius: 0; align-self: start; }
+.kof__img img { position: static !important; display: block; width: 100% !important; height: auto !important; aspect-ratio: 9 / 16; object-fit: contain !important; scale: 1 !important; }
+@media (min-width: 901px) { .kof__img { position: sticky; top: clamp(24px, 5vh, 56px); } }
+@media (max-width: 900px) {
+  .kof__top { grid-template-columns: 1fr !important; }
+  .kof__img { max-width: 360px; margin-left: 0; }
+}
+@media (min-width: 901px) { .kof-h { flex-wrap: nowrap; white-space: nowrap; } }
