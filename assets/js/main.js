@@ -351,7 +351,24 @@
   function renderAll() {
     renderBio(); renderMixes(); renderTracks(); renderNow(); renderKOF(); renderVideos(); renderRest();
     if (cur >= 0) setRowState();
+    keepCapitalI();
     requestAnimationFrame(fitEmail);
+  }
+
+  /* ---------- the site is set in lowercase (CSS); only the word "I" keeps its capital ---------- */
+  function keepCapitalI() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => /\bI\b/.test(n.nodeValue) && !n.parentElement.closest("script, style, .cap, .legal") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+    });
+    const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach((n) => {
+      const parts = n.nodeValue.split(/\bI\b/), frag = document.createDocumentFragment();
+      parts.forEach((p, k) => {
+        if (k) { const c = document.createElement("span"); c.className = "cap"; c.textContent = "I"; frag.append(c); }
+        if (p) frag.append(p);
+      });
+      n.replaceWith(frag);
+    });
   }
 
   /* ---------- press photo viewer: the photo opens big in high quality; download is a button in there ---------- */

@@ -734,3 +734,13 @@ body { font-size: 15.5px; line-height: 1.6; letter-spacing: 0; }
   .kof__img { max-width: 360px; margin-left: 0; }
 }
 @media (min-width: 901px) { .kof-h { flex-wrap: nowrap; white-space: nowrap; } }
+.kof__img img { aspect-ratio: auto !important; }
+
+/* ---------- lowercase site, like the logo. Only "I" stays capital (wrapped in .cap by main.js).
+   The German legal texts keep normal spelling. ---------- */
+body { text-transform: lowercase; }
+body .cap { text-transform: none; }
+.legal, .legal * { text-transform: none; }
+input, textarea { text-transform: none; }
+body, body * { text-transform: lowercase !important; }
+body .cap, body .legal, body .legal *, body input, body textarea { text-transform: none !important; }
